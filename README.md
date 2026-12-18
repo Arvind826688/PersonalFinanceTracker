@@ -1,14 +1,28 @@
 # Personal Finance Tracker
 
-A full-stack personal finance and expense tracking web application built with Flask, SQLAlchemy, Flask-Login, and Plotly.
+[![CI](https://github.com/Arvind826688/PersonalFinanceTracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Arvind826688/PersonalFinanceTracker/actions/workflows/ci.yml)
 
-**Status:** Available (local Flask + SQLite web app)
+A full-stack personal finance and expense tracking web application built with
+Flask, SQLAlchemy, Flask-Login, Flask-WTF, pandas, and Plotly.
+
+**Status:** Available — fixed, tested (17 pytest cases), and continuously
+verified by CI (lint + tests on Python 3.10 & 3.12 + an app-factory smoke run).
 
 ## Key Capabilities
 
-- **User Authentication** (`app/auth.py`, `app/templates/auth/`): Registration and login with password hashing (`Werkzeug`) and session management (`Flask-Login`).
-- **Income & Expense Tracking** (`app/models.py`, `app/routes.py`, `app/form.py`): CRUD for categorized transactions (`income` / `expense`) with WTForms validation.
-- **Interactive Reports** (`app/templates/reports.html`): Financial summaries and charts powered by `pandas` and `plotly`.
+- **User Authentication** (`app/auth.py`): registration and login with password
+  hashing (Werkzeug) and session management (Flask-Login), with open-redirect
+  protection on the `?next=` parameter.
+- **Income & Expense Tracking** (`app/models.py`, `app/routes.py`,
+  `app/forms.py`): full CRUD for categorized transactions with WTForms
+  validation, CSRF protection, and per-user ownership checks on edit/delete.
+- **Interactive Dashboard** (`app/templates/index.html`): monthly income,
+  expenses, net balance, expenses-by-category pie chart, and paginated
+  transaction history.
+- **Reports & Analytics** (`app/templates/reports.html`): filter by date range,
+  type, and category (case-insensitive); monthly income-vs-expense bar chart
+  and category spending pie chart powered by pandas + Plotly.
+- **CSV Export** (`/export/csv`): download filtered transactions.
 
 ## Architecture
 
@@ -23,12 +37,24 @@ flowchart LR
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env   # set SECRET_KEY (optional for local dev)
 python run.py
 ```
 
+The SQLite database is created automatically at `instance/app.db` on first run.
+
+## Testing
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
+
 ## Tech Stack
-- Python, Flask 3.0, Flask-SQLAlchemy 3.1, Flask-Login, Flask-WTF, pandas, Plotly.
+
+Python 3.10+, Flask 3.0, Flask-SQLAlchemy 3.1, Flask-Login, Flask-WTF,
+pandas, Plotly.
 
 ## License
-No license file is currently present in this repository.
+
+MIT — see [LICENSE](LICENSE).
