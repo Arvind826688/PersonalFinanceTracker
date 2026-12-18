@@ -15,7 +15,7 @@ MarkupSafe==2.1.5
 pandas==2.2.1 # Or the version installed
 plotly==5.19.0 # Or the version installed
 python-dateutil==2.9.0.post0 # Dependency of pandas
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 pytz==2024.1 # Dependency of pandas
 six==1.16.0 # Dependency of python-dateutil
 SQLAlchemy==2.0.28
