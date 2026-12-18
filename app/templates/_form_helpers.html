@@ -1,0 +1,27 @@
+{% macro render_field(field) %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {% if field.type == 'BooleanField' %}
+      <div class="form-check">
+        {{ field(class="form-check-input" + (" is-invalid" if field.errors else "")) }}
+        {{ field.label(class="form-check-label", for=field.id) }} {# Ensure label links correctly #}
+      </div>
+    {% elif field.type == 'DateField' %}
+       {{ field(class="form-control" + (" is-invalid" if field.errors else "")) }}
+    {% elif field.type == 'TextAreaField' %}
+        {{ field(class="form-control" + (" is-invalid" if field.errors else ""), rows=3) }}
+    {% elif field.type == 'SelectField' %}
+         {{ field(class="form-select" + (" is-invalid" if field.errors else "")) }}
+    {% else %}
+      {{ field(class="form-control" + (" is-invalid" if field.errors else "")) }}
+    {% endif %}
+
+    {% if field.errors %}
+      <div class="invalid-feedback">
+        {% for error in field.errors %}
+          <span>{{ error }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
