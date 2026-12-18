@@ -2,7 +2,7 @@
 
 blinker==1.7.0
 click==8.1.7
-dnspython==2.6.1 # Dependency of email_validator
+dnspython==2.9.2 # Dependency of email_validator
 email-validator==2.1.1
 Flask==3.0.2
 Flask-Login==0.6.3
