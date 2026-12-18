@@ -19,7 +19,7 @@ python-dotenv==1.0.1
 pytz==2024.1 # Dependency of pandas
 six==1.16.0 # Dependency of python-dateutil
 SQLAlchemy==2.0.28
-Werkzeug==3.0.1
+Werkzeug==3.1.9
 WTForms==3.1.2
 tzdata==2024.1 # Dependency of pandas (on some systems)
 numpy==1.26.4 # Dependency of pandas
